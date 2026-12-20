@@ -29,7 +29,7 @@ Turn the site from a thin landing page into a showcase that sends visitors to Et
 - Static output only. The gallery must work with JavaScript disabled; JS is optional enhancement.
 - Match the existing look (theme color #DECCA6, current logo and typography). Do not redesign the site.
 - Do not invent Etsy listing URLs, prices, or product claims. Use the owner-supplied data; where missing, use a clearly marked placeholder and list it in the PR description.
-- Work on a feature branch with small commits and open a PR. Do not deploy and do not change the Dockerfile unless the build requires it.
+- Work on a feature branch with small commits and open a PR. Do not deploy during implementation; do not change the Dockerfile unless the build requires it.
 - Keep copy respectful and factual, especially for Diabetes Awareness. No medical claims.
 
 ## 4. Step 0: discovery (completed)
@@ -135,11 +135,10 @@ Place these in the location the theme expects for overrides (confirm in Step 0);
 ## 10. Authoring workflow (what the owner does to add a design)
 
 1. Update the listing and its photos in Etsy.
-2. Run `uv run --no-project --python 3.12 python scripts/sync_etsy.py` to refresh local metadata and primary images.
-3. Review the diff, run the Hugo build, and commit the generated data/assets.
+2. The weekly Etsy sync workflow runs `scripts/sync_etsy.py`; it can also be started manually. It opens or updates a PR containing generated metadata and image changes only when there is a diff.
+3. Review and merge the PR. A push to `main` builds and deploys the site. For an immediate local sync, run `uv run --no-project --python 3.12 python scripts/sync_etsy.py`, review the diff, and submit it through a PR.
 
-The sync is an explicit authoring step; do not put Etsy credentials in CI or
-the site output.
+The sync workflow is the only CI job that receives Etsy credentials. Never put credentials in the repository, generated data, logs, PR content, Hugo builds, or deployment jobs.
 
 ## 11. Phases and PR plan
 
@@ -150,11 +149,11 @@ the site output.
 
 ## 12. Acceptance criteria
 
-- `hugo --minify --cleanDestinationDir --gc` succeeds with no errors, and the Docker image builds. The tag-triggered GitHub workflow is left unchanged and is not run for PR validation.
+- `hugo --minify --cleanDestinationDir --gc` succeeds with no errors, and the Docker image builds.
 - Every synchronized card links to its Etsy URL and works with JavaScript disabled.
 - Running the sync updates listings/images; active listings appear on the homepage and Store page, mapped sections appear on their collection page, and Featured mirrors Etsy's featured IDs/order.
 - All three collection pages render with intro copy, gallery, and Etsy section link.
-- Validation completed: generated canonical tags, JSON-LD, and social metadata were inspected; the documented mobile Lighthouse targets and site-wide internal link/resource review passed; the Docker build passed. The GitHub workflow is tag-triggered and was not run.
+- Validation completed: generated canonical tags, JSON-LD, and social metadata were inspected; the documented mobile Lighthouse targets and site-wide internal link/resource review passed; the Docker build passed.
 - Nothing in \_vendor was modified.
 
 ## 13. Remaining owner input
@@ -164,4 +163,44 @@ the site output.
 
 ## 14. Out of scope
 
-Deploy or hosting changes, a cart or checkout on the site, analytics or tracking scripts, newsletter signup, and any redesign of the logo or color palette.
+A cart or checkout on the site, analytics or tracking scripts, newsletter signup, and any redesign of the logo or color palette.
+
+## 15. Etsy sync automation and deployment plan
+
+### Decisions and recommendation
+
+- Run the Etsy sync weekly and support `workflow_dispatch` for an owner-requested refresh.
+- Open or update a reviewable PR for generated changes; do not commit Etsy data directly to `main`. Skip PR creation when the sync produces no changes.
+- Keep the existing `v*` tag deployment trigger and add pushes to `main` as a deployment trigger. Merging the Etsy-data PR therefore deploys the reviewed snapshot without creating a release tag.
+- Keep release tags for deliberate releases; do not automatically create a tag for every PR merge. Preserve the existing `latest` Docker tag behavior and SSH deployment.
+- Use GitHub Actions repository secrets for `ETSY_API_KEY`, `ETSY_SHARED_SECRET`, and `ETSY_OWN_SHOP_ID`. The workflow that calls Etsy must be the only job given these secrets.
+
+### Implementation steps
+
+Implementation status: the workflow and documentation changes below are in place. Repository secret configuration, GitHub's Actions PR-creation setting, and live workflow/deployment verification remain rollout tasks.
+
+1. Added `.github/workflows/sync-etsy.yml` with a weekly UTC cron schedule and `workflow_dispatch`. It uses a least-privilege job with `contents: write` and `pull-requests: write` permissions and serializes runs to prevent concurrent PR-branch updates.
+2. The workflow checks out `main`, installs Python 3.12 and `uv`, and runs the existing sync using the three Etsy secrets in the sync step's process environment:
+   `uv run --no-project --python 3.12 python scripts/sync_etsy.py`.
+   The job is not triggered by pull-request events, secrets are not passed as command-line arguments, and the workflow is restricted to the trusted `main` ref.
+3. The workflow runs `uv run --no-project --python 3.12 python -m unittest discover -s scripts -p 'test_*.py'` and builds with Hugo Extended 0.147.8 and Dart Sass 1.89.2 using `hugo --minify --cleanDestinationDir --gc`. Dart Sass is pinned in both workflows because Dart Sass 2.x breaks the vendored Bootstrap Sass build. A failed sync, test, or build prevents PR creation.
+4. The workflow creates or updates a PR on the stable `automation/etsy-sync` branch using a pinned PR-creation action, stages only `data/etsy/listings.json` and `assets/etsy/`, and does not create an empty PR.
+5. Updated `.github/workflows/deploy.yml` to retain the `v*` tag trigger and also deploy on pushes to `main`. Both paths build/push the Docker image and use the existing SSH deployment; `latest` is refreshed on main pushes and versioned tags remain on releases. Pull requests do not deploy.
+6. **Pending owner/repository setup:** configure the three Etsy Actions secrets and enable GitHub Actions to create pull requests in repository settings. Confirm deployment secrets (`SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`) are configured. Etsy secrets remain unavailable to deployment.
+7. Updated this plan and the README's sync/deployment instructions.
+
+### Validation and rollout
+
+- **Completed locally:** actionlint validation of both workflows, the Etsy sync unit suite (4 tests), and the Hugo production build with Hugo 0.147.8 / Dart Sass 1.89.2 passed.
+- **Pending repository setup:** test the sync workflow with `workflow_dispatch` against the real Etsy API only after the owner has configured the repository secrets and approved a live sync. Verify that the PR contains only the expected JSON/image changes, and that a no-change run creates no empty PR.
+- Test workflow failure behavior with missing/invalid credentials without exposing their values; verify failed sync, unit tests, or Hugo build cannot create/update a content PR.
+- Open a normal test PR and confirm it does not deploy. Merge an approved sync PR (or another test PR) to `main` and verify the image is built, pushed as `latest`, and deployed. Also confirm a `v*` tag still publishes its versioned image and deploys as before.
+- Check that the generated site remains buildable without Etsy credentials and that the deployed Hugo build itself makes no Etsy API requests.
+- Do not claim production deployment validation until the actual merge-triggered deployment has succeeded.
+
+### Operational notes / risks
+
+- GitHub scheduled workflows use UTC and can be delayed during busy periods; choose a quiet weekly UTC time and retain the manual trigger for urgent refreshes.
+- Commits made with the default `GITHUB_TOKEN` do not generally start other workflows. The PR-based flow avoids relying on an automation commit to trigger deployment: the human merge creates the `main` push that deploys.
+- A successful sync PR can contain binary image changes. Review its diff and resulting repository size; the sync already prunes inactive and stale primary images.
+- If an Etsy API outage, rate limit, or build error occurs, surface a failed workflow and leave the last known-good site data in place rather than opening a partial-update PR.
