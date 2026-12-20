@@ -24,8 +24,15 @@ The command downloads the primary image for each active listing into
 `assets/etsy/` and writes listing metadata (without prices) and Etsy featured
 status to `data/etsy/listings.json`. The section-to-collection mapping is
 configured in `hugo.toml`; listings in other sections remain available in the
-Store. It does not run as part of Hugo or deployment, so Etsy credentials are
-never needed by the site build.
+Store. A weekly GitHub Actions workflow also runs the sync and can be started
+manually. It uses the repository Actions secrets `ETSY_API_KEY`,
+`ETSY_SHARED_SECRET`, and `ETSY_OWN_SHOP_ID`, then opens or updates a PR when
+the generated files change. Review and merge that PR to publish the update:
+pushes to `main` deploy the site, while `v*` tags continue to deploy releases.
+GitHub Actions must be allowed to create pull requests in the repository
+settings for the sync PR to be opened.
+The Etsy sync does not run as part of Hugo or deployment, so Etsy credentials
+are never needed by the site build.
 
 Each sync prunes images for inactive listings and stale files for active
 listings. It requests up to 20 featured listings, while all active listings

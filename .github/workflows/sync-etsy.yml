@@ -1,0 +1,77 @@
+name: Sync Etsy listings
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: etsy-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync Etsy listings
+        run: uv run --no-project --python 3.12 python scripts/sync_etsy.py
+        env:
+          ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
+          ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
+          ETSY_OWN_SHOP_ID: ${{ secrets.ETSY_OWN_SHOP_ID }}
+
+      - name: Test Etsy sync
+        run: uv run --no-project --python 3.12 python -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Install Hugo Extended
+        run: |
+          wget -O "${{ runner.temp }}/hugo.deb" https://github.com/gohugoio/hugo/releases/download/v0.147.8/hugo_extended_0.147.8_linux-amd64.deb
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+
+      - name: Install Dart Sass
+        run: |
+          wget -O "${{ runner.temp }}/dart-sass.tar.gz" https://github.com/sass/dart-sass/releases/download/1.89.2/dart-sass-1.89.2-linux-x64.tar.gz
+          tar -xzf "${{ runner.temp }}/dart-sass.tar.gz" -C "${{ runner.temp }}"
+          echo "${{ runner.temp }}/dart-sass" >> "$GITHUB_PATH"
+
+      - name: Build site
+        run: hugo --minify --cleanDestinationDir --gc
+
+      - name: Create or update Etsy sync pull request
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: automation/etsy-sync
+          delete-branch: true
+          add-paths: |
+            data/etsy/listings.json
+            assets/etsy/
+          commit-message: 'chore: sync Etsy listings'
+          title: 'chore: sync Etsy listings'
+          body: |
+            Automated update of the Etsy listing snapshot and primary images.
+
+            The sync script, its unit tests, and the Hugo production build passed.
