@@ -1,5 +1,89 @@
 [
   {
+    "listing_id": 4558916920,
+    "title": "Darling Hoodie",
+    "etsy_url": "https://www.etsy.com/listing/4558916920/darling-hoodie",
+    "section_id": 59294210,
+    "featured": false,
+    "featured_order": null,
+    "created_timestamp": 1796934945,
+    "images": [
+      {
+        "path": "4558916920/image-01.jpg"
+      }
+    ]
+  },
+  {
+    "listing_id": 4540674762,
+    "title": "Belle's Book Club Shirt, Literary Apparel, Fairy Tale Fan Tee",
+    "etsy_url": "https://www.etsy.com/listing/4540674762/belles-book-club-shirt-literary-apparel",
+    "section_id": 56641381,
+    "featured": false,
+    "featured_order": null,
+    "created_timestamp": 1796933714,
+    "images": [
+      {
+        "path": "4540674762/image-01.jpg"
+      }
+    ]
+  },
+  {
+    "listing_id": 4623364884,
+    "title": "Sweet Dreams of Holly and Ribbon Christmas Shirt | Book Lover Christmas Tee | Bibliophile Holiday Shirt",
+    "etsy_url": "https://www.etsy.com/listing/4623364884/sweet-dreams-of-holly-and-ribbon",
+    "section_id": 56641381,
+    "featured": true,
+    "featured_order": 2,
+    "created_timestamp": 1796670133,
+    "images": [
+      {
+        "path": "4623364884/image-01.jpg"
+      }
+    ]
+  },
+  {
+    "listing_id": 4628032126,
+    "title": "Je Suis Calme shirt, France shirt, Travel shirt",
+    "etsy_url": "https://www.etsy.com/listing/4628032126/je-suis-calme-shirt-france-shirt-travel",
+    "section_id": 59294210,
+    "featured": false,
+    "featured_order": null,
+    "created_timestamp": 1796489466,
+    "images": [
+      {
+        "path": "4628032126/image-01.jpg"
+      }
+    ]
+  },
+  {
+    "listing_id": 4629387854,
+    "title": "Aspiring Retiree Shirt | FIRE Movement | Financial Independence | Early Retirement Gift",
+    "etsy_url": "https://www.etsy.com/listing/4629387854/aspiring-retiree-shirt-fire-movement",
+    "section_id": 59294210,
+    "featured": false,
+    "featured_order": null,
+    "created_timestamp": 1796085352,
+    "images": [
+      {
+        "path": "4629387854/image-01.jpg"
+      }
+    ]
+  },
+  {
+    "listing_id": 4534604105,
+    "title": "Book Lover Heart Shirt, Reading, Librarian, Book Club Tee",
+    "etsy_url": "https://www.etsy.com/listing/4534604105/book-lover-heart-shirt-reading-librarian",
+    "section_id": 56641381,
+    "featured": false,
+    "featured_order": null,
+    "created_timestamp": 1795808388,
+    "images": [
+      {
+        "path": "4534604105/image-01.jpg"
+      }
+    ]
+  },
+  {
     "listing_id": 4624259722,
     "title": "Most Ardently Hoodie | Pride & Prejudice Book Lover Sweatshirt",
     "etsy_url": "https://www.etsy.com/listing/4624259722/most-ardently-hoodie-pride-prejudice",
@@ -112,20 +196,6 @@
     ]
   },
   {
-    "listing_id": 4623364884,
-    "title": "Sweet Dreams of Holly and Ribbon Christmas Shirt | Book Lover Christmas Tee | Bibliophile Holiday Shirt",
-    "etsy_url": "https://www.etsy.com/listing/4623364884/sweet-dreams-of-holly-and-ribbon",
-    "section_id": 56641381,
-    "featured": true,
-    "featured_order": 2,
-    "created_timestamp": 1795381330,
-    "images": [
-      {
-        "path": "4623364884/image-01.jpg"
-      }
-    ]
-  },
-  {
     "listing_id": 4534836269,
     "title": "I Haven't Been Everywhere Shirt, Travel Bucket List Tee, World Traveler Apparel",
     "etsy_url": "https://www.etsy.com/listing/4534836269/i-havent-been-everywhere-shirt-travel",
@@ -178,20 +248,6 @@
     "images": [
       {
         "path": "4535155732/image-01.jpg"
-      }
-    ]
-  },
-  {
-    "listing_id": 4534604105,
-    "title": "Book Lover Heart Shirt, Reading, Librarian, Book Club Tee",
-    "etsy_url": "https://www.etsy.com/listing/4534604105/book-lover-heart-shirt-reading-librarian",
-    "section_id": 56641381,
-    "featured": false,
-    "featured_order": null,
-    "created_timestamp": 1794944162,
-    "images": [
-      {
-        "path": "4534604105/image-01.jpg"
       }
     ]
   },
@@ -267,7 +323,7 @@
   },
   {
     "listing_id": 4572056539,
-    "title": "True North Hoodie",
+    "title": "Where the Compass Points Hoodie",
     "etsy_url": "https://www.etsy.com/listing/4572056539/true-north-hoodie",
     "section_id": 59294210,
     "featured": true,
@@ -332,34 +388,6 @@
     "images": [
       {
         "path": "4560017335/image-01.jpg"
-      }
-    ]
-  },
-  {
-    "listing_id": 4554271653,
-    "title": "Mountain Reflections Hoodie | Cozy Travel Adventure Sweatshirt",
-    "etsy_url": "https://www.etsy.com/listing/4554271653/mountain-reflections-hoodie-cozy-travel",
-    "section_id": 59294210,
-    "featured": false,
-    "featured_order": null,
-    "created_timestamp": 1786557561,
-    "images": [
-      {
-        "path": "4554271653/image-01.jpg"
-      }
-    ]
-  },
-  {
-    "listing_id": 4540674762,
-    "title": "Belle's Book Club Shirt, Literary Apparel, Fairy Tale Fan Tee",
-    "etsy_url": "https://www.etsy.com/listing/4540674762/belles-book-club-shirt-literary-apparel",
-    "section_id": 56641381,
-    "featured": false,
-    "featured_order": null,
-    "created_timestamp": 1785383629,
-    "images": [
-      {
-        "path": "4540674762/image-01.jpg"
       }
     ]
   }
