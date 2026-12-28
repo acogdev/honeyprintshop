@@ -327,7 +327,7 @@
     "etsy_url": "https://www.etsy.com/listing/4572056539/true-north-hoodie",
     "section_id": 59294210,
     "featured": true,
-    "featured_order": 4,
+    "featured_order": 3,
     "created_timestamp": 1788971673,
     "images": [
       {
@@ -341,7 +341,7 @@
     "etsy_url": "https://www.etsy.com/listing/4571351996/la-dolce-vita-ice-cream-tee",
     "section_id": 59294210,
     "featured": true,
-    "featured_order": 5,
+    "featured_order": 4,
     "created_timestamp": 1788881679,
     "images": [
       {
@@ -355,39 +355,11 @@
     "etsy_url": "https://www.etsy.com/listing/4564567690/ciao-lemon-tee",
     "section_id": 59294210,
     "featured": true,
-    "featured_order": 6,
+    "featured_order": 5,
     "created_timestamp": 1787953869,
     "images": [
       {
         "path": "4564567690/image-01.jpg"
-      }
-    ]
-  },
-  {
-    "listing_id": 4563307846,
-    "title": "Bibliophile Butterfly Tee",
-    "etsy_url": "https://www.etsy.com/listing/4563307846/bibliophile-butterfly-tee",
-    "section_id": 56641381,
-    "featured": true,
-    "featured_order": 7,
-    "created_timestamp": 1787783052,
-    "images": [
-      {
-        "path": "4563307846/image-01.jpg"
-      }
-    ]
-  },
-  {
-    "listing_id": 4560017335,
-    "title": "Winter Cozy Reading Season Tee",
-    "etsy_url": "https://www.etsy.com/listing/4560017335/winter-cozy-reading-season-tee",
-    "section_id": 56641381,
-    "featured": true,
-    "featured_order": 3,
-    "created_timestamp": 1787323936,
-    "images": [
-      {
-        "path": "4560017335/image-01.jpg"
       }
     ]
   }
